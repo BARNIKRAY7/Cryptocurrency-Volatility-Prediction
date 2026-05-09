@@ -1,0 +1,18 @@
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  merged_file: merged_processed.csv
+features:
+  vol_windows: [7, 14, 30]
+  target_window: 7
+model:
+  save_path: models/lightgbm_vol_model.pkl
+  params:
+    objective: regression
+    metric: rmse
+    verbosity: -1
+training:
+  test_size: 0.2
+  random_state: 42
+  num_boost_round: 500
+  early_stopping_rounds: 50
